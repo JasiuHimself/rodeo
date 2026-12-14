@@ -28,8 +28,8 @@ A space or a tab shows the most urgent state of its agents: blocked, then done, 
 
 The sidebar lists every agent under the spaces, with its state, machine, space and tab. Click the label at the top right to sort it:
 
-- `grouped` keeps the order of spaces, tabs and panes.
-- `priority` puts the most urgent first, then the most recent change.
+- `state` puts the most urgent first, then the most recent change.
+- `recency` puts the most recent change first.
 
 `[ui.sidebar.agents]` sets what each row shows, and `rows_by_agent` gives one agent its own rows. Drag the line above the list to give it more or less room.
 

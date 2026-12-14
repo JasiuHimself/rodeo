@@ -10,6 +10,7 @@ Status words:
 - **match**: rodeo does the same thing. The look need not be exact, but the same element shows and the same key gives the same result.
 - **hc**: the feature belonged to the Herdr runtime. rodeo gets it from hc or from the `herdr-app` doc, as the Notes column says.
 - **dropped**: rodeo does not have it. The Notes column gives the reason.
+- **changed**: rodeo does it differently on purpose. The Notes column says how.
 
 Names: Herdr TUI's "workspace" is the doc's "space". The UI keeps Herdr's words ("workspace", "spaces", "agents") where Herdr shows them.
 
@@ -108,6 +109,7 @@ Fixed keys in overlays and fields: keybind help, Goto picker, settings, name dia
 | Mobile layout (`cols <= ui.mobile_width_threshold`): 2-row header, the full pane split below it, mobile switcher | match | |
 | Mode bar (PREFIX, NAVIGATE, RESIZE, COPY, COPY search, ERROR) | match | Same segments and key labels. The navigate-mode `update ready` segment is dropped. PREFIX shows `m machines` after `w workspace nav` (the `machines` key; left out when it is unbound). In the multi-machine sidebar, NAVIGATE shows `↑/↓ move` in place of `↑/↓ workspace`, then `←/→ fold` on a machine row or group parent, or `← machine` on another space row. |
 | Expanded sidebar: spaces section, agents section, section split, footer with `menu` button | match | |
+| Agent list sort toggle (`grouped` / `priority`) | changed | The toggle is `state` / `recency`. `state` is Herdr's `priority`. `recency` puts the newest status change first. Herdr's `grouped` is gone. |
 | Compact collapsed sidebar (4-column status rail), hidden mode | match | |
 | Multi-machine sidebar (machine headers, per-machine spaces, machine states) | hc | From `machine.list` and each machine's doc. A click on a machine row opens its last focused space; on an empty machine it makes that machine active without a focus change. `new`, `new_tab` and `new_workspace` then target the active machine: a tab goes to its last focused space, or a first workspace is made there. |
 | Sidebar header | match | Deliberate difference: the expanded sidebar header is the `rodeo▍` wordmark (bold text, accent cursor) over a `─` border in the divider color, in both views, in place of Herdr's ` spaces` (one machine) and ` machines` (more machines) and the blank row under them. A short sidebar drops the border. The collapsed compact sidebar shows ` r▍` over a `───` border above its numbered rows. |
@@ -191,6 +193,7 @@ rodeo reads `~/.config/rodeo/config.toml` with Herdr's schema. On first start it
 | `[update]` | dropped | No self-update. Accepted, ignored. |
 | `[keys]` | match | See Key binds. |
 | `[ui]` layout, mouse, cursor, borders, tab bar, title, agent panel, indicators, accent | match | |
+| `ui.agent_panel_sort` | changed | `"state"` (default) or `"recency"`. Herdr's `"priority"`, `"spaces"` and `"workspaces"` read as `"state"`. |
 | `ui.sidebar.*` | match | |
 | `ui.toast.*`, `ui.sound.*` | match | |
 | `worktrees.directory` | match | |
