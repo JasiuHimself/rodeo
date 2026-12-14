@@ -27,8 +27,8 @@ pub fn render(buf: &mut Buffer, area: Rect, ctx: &Ctx<'_>, hits: &mut Hits) {
     let bold = Style::new().fg(p.overlay0).add_modifier(Modifier::BOLD);
     put(buf, area.x, area.y + 1, area.width, " agents", bold);
     let label = match ctx.snapshot.agent_sort {
-        AgentPanelSort::Spaces => "grouped",
-        AgentPanelSort::Priority => "priority",
+        AgentPanelSort::State => "state",
+        AgentPanelSort::Recency => "recency",
     };
     let sort = super::put_right(buf, area, area.y + 1, label, bold);
     hits.agent_sort = Some(sort);

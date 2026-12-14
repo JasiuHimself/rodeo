@@ -61,7 +61,7 @@ fn assert_sample(loaded: &Loaded) {
     assert_eq!(config.onboarding, Some(false));
     assert_eq!(config.theme.name.as_deref(), Some("tokyo-night"));
     assert_eq!(config.ui.toast.delivery, ToastDelivery::Herdr);
-    assert_eq!(config.ui.agent_panel_sort, AgentPanelSort::Spaces);
+    assert_eq!(config.ui.agent_panel_sort, AgentPanelSort::State);
     let keymap = config.keymap().keymap;
     assert_eq!(
         keymap.label(config::Action::PreviousTab).as_deref(),
@@ -138,7 +138,7 @@ fn legacy_values_still_parse() {
     assert!(config.diagnostics.is_empty(), "{:?}", config.diagnostics);
     let config = config.config;
     assert_eq!(config.ui.pane_borders, PaneBorders::Off);
-    assert_eq!(config.ui.agent_panel_sort, AgentPanelSort::Spaces);
+    assert_eq!(config.ui.agent_panel_sort, AgentPanelSort::State);
     assert_eq!(config.ui.toast.delivery, ToastDelivery::System);
     assert_eq!(config.advanced.scrollback_limit_bytes, 5);
     assert_eq!(
@@ -153,6 +153,21 @@ fn legacy_values_still_parse() {
     assert_eq!(disabled.ui.toast.delivery, ToastDelivery::Off);
     let borders = parse("[ui]\npane_borders = true\n").config;
     assert_eq!(borders.ui.pane_borders, PaneBorders::Auto);
+}
+
+#[test]
+fn agent_panel_sort_values_and_herdr_aliases() {
+    for (value, sort) in [
+        ("state", AgentPanelSort::State),
+        ("recency", AgentPanelSort::Recency),
+        ("priority", AgentPanelSort::State),
+        ("spaces", AgentPanelSort::State),
+        ("workspaces", AgentPanelSort::State),
+    ] {
+        let loaded = parse(&format!("[ui]\nagent_panel_sort = \"{value}\"\n"));
+        assert!(loaded.diagnostics.is_empty(), "{:?}", loaded.diagnostics);
+        assert_eq!(loaded.config.ui.agent_panel_sort, sort, "{value}");
+    }
 }
 
 #[test]

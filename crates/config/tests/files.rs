@@ -216,14 +216,14 @@ fn preferences_round_trip() {
         sidebar_width: Some(31),
         sidebar_section_split: Some(0.25),
         sidebar_collapsed: Some(true),
-        agent_panel_sort: Some(AgentPanelSort::Priority),
+        agent_panel_sort: Some(AgentPanelSort::Recency),
         collapsed_groups: vec!["/repo/.git".into()],
     };
     prefs.save(&path).unwrap();
     assert_eq!(Preferences::load(&path), prefs);
     let json: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
-    assert_eq!(json["agent_panel_sort"], "priority");
+    assert_eq!(json["agent_panel_sort"], "recency");
     assert_eq!(json["sidebar_width"], 31);
 
     Preferences::default().save(&path).unwrap();

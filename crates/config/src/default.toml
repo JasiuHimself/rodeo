@@ -254,8 +254,8 @@
 # {pane}, {terminal_title}. Use {{ and }} for braces. Empty leaves the title alone.
 # window_title = "{hostname}: {workspace}"
 
-# Order of the agent list: "spaces" or "priority".
-# agent_panel_sort = "spaces"
+# Order of the agent list: "state" or "recency".
+# agent_panel_sort = "state"
 
 # Agent state marks: "dots" or "symbols".
 # status_indicators = "dots"

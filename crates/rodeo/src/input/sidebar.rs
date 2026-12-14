@@ -106,8 +106,8 @@ impl App {
                 .agent_panel_sort
                 .unwrap_or(self.config.ui.agent_panel_sort);
             self.prefs.agent_panel_sort = Some(match current {
-                AgentPanelSort::Spaces => AgentPanelSort::Priority,
-                AgentPanelSort::Priority => AgentPanelSort::Spaces,
+                AgentPanelSort::State => AgentPanelSort::Recency,
+                AgentPanelSort::Recency => AgentPanelSort::State,
             });
             self.view.agent_scroll = 0;
             self.save_prefs();

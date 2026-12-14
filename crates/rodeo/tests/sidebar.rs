@@ -190,7 +190,7 @@ fn spaces_show_tokens_groups_and_the_footer() {
     assert_eq!(rows[5], " ○ notes                 │".replace('○', "·"));
     assert_eq!(rows[14], " new                 menu│");
     assert_eq!(rows[15], "─────────────────────────│");
-    assert_eq!(rows[16], " agents           grouped│");
+    assert_eq!(rows[16], " agents             state│");
     assert_eq!(rows[18], " ● repo                  │");
     assert_eq!(rows[19], "   claude                │");
     assert_eq!(rows[20], " ● wt                    │");
@@ -266,25 +266,38 @@ rows = [["state_text", "workspace", "$name"]]
 }
 
 #[test]
-fn the_sort_toggle_orders_by_priority_and_saves() {
+fn the_sort_toggle_switches_state_and_recency_and_saves() {
     let mut app = app();
+    let changed = |address, state, ms| hc::Terminal {
+        status_ms: Some(ms),
+        ..agent(address, state, &[])
+    };
     app.terminals = hc::Terminals::new(
         hc::Snapshot {
             seq: 1,
-            terminals: vec![agent("t1", "working", &[]), agent("t2", "blocked", &[])],
+            terminals: vec![changed("t1", "working", 200), changed("t2", "blocked", 100)],
         },
         &hc::Filter::default(),
     );
     let rows = column(&frame(&mut app), 26);
-    assert_eq!(rows[18], " ● repo                  │");
+    assert_eq!(rows[16], " agents             state│");
+    assert_eq!(rows[18], " ● wt                    │");
     let sort = app.hits.sidebar.agent_sort.expect("the sort toggle");
     click(&mut app, sort.x, sort.y);
     let rows = column(&frame(&mut app), 26);
-    assert_eq!(rows[16], " agents          priority│");
-    assert_eq!(rows[18], " ● wt                    │");
+    assert_eq!(rows[16], " agents           recency│");
+    assert_eq!(rows[18], " ● repo                  │");
     assert_eq!(
         config::Preferences::load(&app.prefs_path).agent_panel_sort,
-        Some(config::AgentPanelSort::Priority)
+        Some(config::AgentPanelSort::Recency)
+    );
+    let sort = app.hits.sidebar.agent_sort.expect("the sort toggle");
+    click(&mut app, sort.x, sort.y);
+    let rows = column(&frame(&mut app), 26);
+    assert_eq!(rows[16], " agents             state│");
+    assert_eq!(
+        config::Preferences::load(&app.prefs_path).agent_panel_sort,
+        Some(config::AgentPanelSort::State)
     );
 }
 

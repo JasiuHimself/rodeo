@@ -143,7 +143,7 @@ impl Default for Snapshot {
             focused_pane: None,
             mode: Mode::Terminal,
             collapsed: false,
-            agent_sort: AgentPanelSort::Spaces,
+            agent_sort: AgentPanelSort::State,
             menu_attention: false,
             online: true,
         }
@@ -160,15 +160,20 @@ impl Snapshot {
     }
 
     pub fn ordered_agents(&self) -> Vec<&AgentRow> {
-        let mut agents: Vec<&AgentRow> = self.agents.iter().collect();
-        if self.agent_sort == AgentPanelSort::Priority {
-            agents.sort_by(|a, b| {
-                b.state
-                    .priority()
-                    .cmp(&a.state.priority())
-                    .then(b.changed_ms.cmp(&a.changed_ms))
-            });
-        }
-        agents
+        sort_agents(self.agents.iter().collect(), self.agent_sort)
     }
+}
+
+pub fn sort_agents(mut agents: Vec<&AgentRow>, sort: AgentPanelSort) -> Vec<&AgentRow> {
+    let recent = |a: &&AgentRow, b: &&AgentRow| b.changed_ms.cmp(&a.changed_ms);
+    match sort {
+        AgentPanelSort::State => agents.sort_by(|a, b| {
+            a.stale
+                .cmp(&b.stale)
+                .then(b.state.priority().cmp(&a.state.priority()))
+                .then(recent(a, b))
+        }),
+        AgentPanelSort::Recency => agents.sort_by(recent),
+    }
+    agents
 }

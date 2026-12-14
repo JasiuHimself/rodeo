@@ -87,7 +87,7 @@ fn ui_section() {
     assert!(ui.tab_bar_right.is_empty(), "{:?}", ui.tab_bar_right);
     assert_eq!(ui.tab_bar_right_separator, " ");
     assert_eq!(ui.window_title, "{hostname}: {workspace}");
-    assert_eq!(ui.agent_panel_sort, AgentPanelSort::Spaces);
+    assert_eq!(ui.agent_panel_sort, AgentPanelSort::State);
     assert_eq!(ui.agent_panel_scope, None);
     assert_eq!(ui.status_indicators, StatusIndicators::Dots);
     assert_eq!(ui.accent, "cyan");

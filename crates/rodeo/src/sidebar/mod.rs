@@ -10,14 +10,14 @@ mod tokens;
 
 use std::collections::{HashMap, HashSet};
 
-use config::{AgentPanelSort, Config, Palette};
+use config::{Config, Palette};
 use ratatui::buffer::Buffer;
 use ratatui::layout::{Position, Rect};
 use ratatui::style::{Color, Style};
 
 use crate::app::App;
 use crate::layout::COMPACT_SIDEBAR;
-use crate::model::{AgentRow, MachineRow, MachineStatus, Snapshot, SpaceRow};
+use crate::model::{AgentRow, MachineRow, MachineStatus, Snapshot, SpaceRow, sort_agents};
 
 pub use entries::{Entry, block, entries, parent_key};
 pub use machines::has_diagnostic;
@@ -221,28 +221,12 @@ impl<'a> Ctx<'a> {
 }
 
 pub fn ordered_agents(snapshot: &Snapshot) -> Vec<&AgentRow> {
-    let machine = |agent: &AgentRow| {
-        snapshot
-            .machines
-            .iter()
-            .position(|m| m.label == agent.machine)
-            .unwrap_or(0)
-    };
-    let mut agents: Vec<&AgentRow> = snapshot
+    let agents = snapshot
         .agents
         .iter()
         .chain(&snapshot.stale_agents)
         .collect();
-    match snapshot.agent_sort {
-        AgentPanelSort::Spaces => agents.sort_by_key(|a| machine(a)),
-        AgentPanelSort::Priority => agents.sort_by(|a, b| {
-            a.stale
-                .cmp(&b.stale)
-                .then(b.state.priority().cmp(&a.state.priority()))
-                .then(b.changed_ms.cmp(&a.changed_ms))
-        }),
-    }
-    agents
+    sort_agents(agents, snapshot.agent_sort)
 }
 
 pub fn status_look(

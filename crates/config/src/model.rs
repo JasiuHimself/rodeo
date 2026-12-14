@@ -287,7 +287,7 @@ impl Default for UiConfig {
             tab_bar_right: Vec::new(),
             tab_bar_right_separator: " ".into(),
             window_title: DEFAULT_WINDOW_TITLE.into(),
-            agent_panel_sort: AgentPanelSort::Spaces,
+            agent_panel_sort: AgentPanelSort::State,
             agent_panel_scope: None,
             status_indicators: StatusIndicators::Dots,
             sidebar: SidebarConfig::default(),
@@ -352,9 +352,9 @@ pub enum TabBarPosition {
 #[serde(rename_all = "lowercase")]
 pub enum AgentPanelSort {
     #[default]
-    #[serde(alias = "workspaces")]
-    Spaces,
-    Priority,
+    #[serde(alias = "priority", alias = "spaces", alias = "workspaces")]
+    State,
+    Recency,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
