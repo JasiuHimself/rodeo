@@ -1,3 +1,4 @@
+min_version = "2026.12.11"
 wrappers = { cargo = { command = "mbx", env = { MBX_CARGO_SHIM_MODE = "1" } } }
 
 [tools]
@@ -5,7 +6,7 @@ mr-boxington = { version = "2", minimum_release_age = "0s" }
 zig = "0.15.2"
 bun = "1.4.4"
 "npm:bump" = "1.1.0"
-jactionlint = "2.5.0"
+arbitre = "3.0.0"
 shellcheck = "0.11.0"
 tmux = "3.8"
 "aqua:nextest-rs/nextest/cargo-nextest" = "0.9.146"
@@ -26,7 +27,7 @@ run = "cargo fmt --check"
 run = "mbx clippy --all-targets -- -D warnings"
 
 [tasks.actionlint]
-run = "jactionlint"
+run = "arbitre"
 
 [tasks.test]
 run = "mbx nextest run --status-level fail --final-status-level fail"

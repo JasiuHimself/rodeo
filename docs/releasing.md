@@ -38,7 +38,7 @@ These install paths read the release:
 
 ## Other workflows
 
-- `ci.yml`: on pushes to `main` and on pull requests, except for changes only under `www/`. `lint` runs `jactionlint`, `cargo fmt --check` and clippy with `-D warnings`. `test` runs `cargo nextest run --workspace --locked` on `ubuntu-latest` and `macos-15`, with `tmux` and the pinned, checksum-checked `hc`. To use a newer `hc`, change `HC_VERSION` and both `hc_sha256` values.
+- `ci.yml`: on pushes to `main` and on pull requests, except for changes only under `www/`. `lint` runs `arbitre`, `cargo fmt --check` and clippy with `-D warnings`. `test` runs `cargo nextest run --workspace --locked` on `ubuntu-latest` and `macos-15`, with `tmux` and the pinned, checksum-checked `hc`. To use a newer `hc`, change `HC_VERSION` and both `hc_sha256` values.
 - `www.yml`: deploys the site. It runs `bun test`, `bun run build` and `bun run lint` in `www/`, then `wrangler deploy`. It runs in three ways:
   - From `release.yml`, as its last job, built from the tag.
   - On pushes to `main` that change `www/`, `mise.toml` (the bun pin) or the workflow itself. A version bump alone does not start it: the release does. Before it builds, it takes `Cargo.toml` (the version), `crates/rodeo/src/cli.rs` (the usage) and `crates/config/src/default.toml` (the config page) from the latest `v*` tag, so a site change between releases never shows an unreleased version, usage or config.
@@ -60,7 +60,7 @@ These install paths read the release:
 
 | Secret | Used by | What it is |
 | --- | --- | --- |
-| `HOMEBREW_TAP_SSH_KEY` | `release.yml` `homebrew` | A secret of the `release` environment, not of the repo. It is the private half of an ed25519 deploy key with write access on `lukeed/homebrew-tap` only. The tap checkout uses it, so `git push` goes over SSH. `jactionlint` rejects a key that does not expire (`checkout-static-credentials`); the workflow ignores that rule on this line only, because the key reaches one repo and only `v*` tags can read it. To replace it: `ssh-keygen -t ed25519 -N "" -f key`, `gh repo deploy-key add key.pub -R lukeed/homebrew-tap --allow-write`, `gh secret set HOMEBREW_TAP_SSH_KEY -R lukeed/rodeo --env release < key`, delete the old deploy key, then delete `key`. |
+| `HOMEBREW_TAP_SSH_KEY` | `release.yml` `homebrew` | A secret of the `release` environment, not of the repo. It is the private half of an ed25519 deploy key with write access on `lukeed/homebrew-tap` only. The tap checkout uses it, so `git push` goes over SSH. `arbitre` rejects a key that does not expire (`checkout-static-credentials`); the workflow ignores that rule on this line only, because the key reaches one repo and only `v*` tags can read it. To replace it: `ssh-keygen -t ed25519 -N "" -f key`, `gh repo deploy-key add key.pub -R lukeed/homebrew-tap --allow-write`, `gh secret set HOMEBREW_TAP_SSH_KEY -R lukeed/rodeo --env release < key`, delete the old deploy key, then delete `key`. |
 | `CLOUDFLARE_API_TOKEN` | `www.yml`, `release.yml` `r2` and `site` | A Cloudflare user API token with: Workers Scripts Write and Account Settings Read on the account; Workers Routes Write and Zone Read on the `lukeed.com` zone; Workers R2 Storage Bucket Item Read and Write on the `rodeo-releases` bucket only; Memberships Read and User Details Read. |
 | `CLOUDFLARE_ACCOUNT_ID` | `www.yml`, `release.yml` `r2` and `site` | The Cloudflare account ID. |
 
