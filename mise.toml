@@ -6,7 +6,7 @@ mr-boxington = { version = "2", minimum_release_age = "0s" }
 zig = "0.15.2"
 bun = "1.4.4"
 "npm:bump" = "1.1.0"
-arbitre = "3.0.0"
+arbitre = "3"
 shellcheck = "0.11.0"
 tmux = "3.8"
 "aqua:nextest-rs/nextest/cargo-nextest" = "0.9.146"
